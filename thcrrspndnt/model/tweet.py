@@ -186,10 +186,11 @@ class Tweet:
             else:
                 corres_url = data.card.url
         else:
-            print("parse content")
+            # print("parse content")
             # print(data)
             urls = self.find_urls(data.content)
-            print(urls)
+            if len(urls) > 0:
+                print(urls)
             for url in urls:
                 if site not in url:
                     url = Unshorten(db=self.db, url=url).as_class()
